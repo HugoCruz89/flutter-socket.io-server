@@ -19,10 +19,14 @@
             console.log('Desconectado del servidor de sockets');
         });
 
-        socket.emit('mensaje', {nombre:'Hugo'});
 
-        socket.on('mensaje', function(payload) {
-            console.log('escuchando',payload);
+         socket.on('emitir-mensaje', function(payload) {
+            console.log('emitir-mensaje',payload);
+        });
+
+         socket.on('active-bands', function(bands) {
+            console.clear();
+            console.table(bands);
         });
     </script>
 </body>
